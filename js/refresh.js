@@ -165,7 +165,7 @@
     }
     return sheets.get(key);
   }
-  document.querySelectorAll('.spin').forEach(btn=>{
+  document.querySelectorAll('.spin').forEach((btn,index)=>{
     const canvas = btn.querySelector('canvas'), ctx = canvas.getContext('2d');
     const gallery = btn.closest('#tube-display');
     let gen=0, frame, start=0, current=0, drag=null, moved=false, lastTouch=0;
@@ -203,6 +203,41 @@
         frame=requestAnimationFrame(tick);
       }
       frame=requestAnimationFrame(tick);
+    }
+    // The homepage photos are shop links. Never capture a tap or a scroll.
+    if (btn.matches('.flavor-card a[data-select-flavor]')) {
+      let visible=false, played=false, timer;
+      function syncCard() {
+        clearTimeout(timer);
+        if (!visible || document.hidden || reduce.matches || conserve || document.querySelector('dialog[open]')) {
+          reset();
+          return;
+        }
+        if (played) return;
+        // Offset neighboring tubes so they do not turn in lockstep.
+        timer=setTimeout(()=>{
+          played=true;
+          turn();
+        },index*125);
+      }
+      new IntersectionObserver(([entry])=>{
+        // Require a full exit before replaying, to avoid jitter at the threshold.
+        if (entry.intersectionRatio>=.38 && !visible) {
+          visible=true;
+          syncCard();
+        } else if (!entry.isIntersecting && visible) {
+          visible=played=false;
+          syncCard();
+        }
+      },{threshold:[0,.38]}).observe(btn);
+      btn.addEventListener('pointerenter',e=>{
+        if(e.pointerType==='mouse' && visible && played && !document.hidden) turn();
+      });
+      document.addEventListener('visibilitychange',syncCard);
+      document.addEventListener('qt:intro',syncCard);
+      document.addEventListener('close',syncCard,true);
+      reduce.addEventListener('change',syncCard);
+      return;
     }
     btn.addEventListener('pointerenter', e=>{if(!gallery && e.pointerType==='mouse')turn();});
     btn.addEventListener('pointerdown',e=>{

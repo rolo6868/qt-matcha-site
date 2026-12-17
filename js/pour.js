@@ -1,5 +1,5 @@
 /* First visit. Draw directly at the window's aspect ratio. Texture, foam
-   and bubble highlights are cached once; the settled frame costs no RAF. */
+   and bubble highlights are cached. Only the beads drift after the pour. */
 (() => {
   const {PI, min, max, sin, cos, hypot, pow, exp} = Math;
   const tau = 2*PI;
@@ -12,6 +12,9 @@
   function start(canvas,{onFull,style='velvet'}){
     const c=canvas.getContext('2d');
     let id, W,H,S,D, last=-1,finished=false;
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    const poolImage=style==='velvet' ? document.createElement('canvas') : null;
+    let elapsed=0, previous=0;
     let seed=182;
     function rnd(){seed=seed*16807%2147483647;return seed/2147483647;}
     const specks=Array.from({length:150},()=>[rnd(),rnd(),rnd(),rnd()]);
@@ -59,7 +62,10 @@
       const ratio=min(1.65,devicePixelRatio,1800/max(W,H));
       canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio);
       c.setTransform(ratio,0,0,ratio,0,0);
-      if(finished)draw(1);
+      if(finished) {
+        if(poolImage) cachePool();
+        else draw(1);
+      }
     }
     measure();
     const bubble=(x,y,r)=>c.drawImage(bead,x-r,y-r,r*2,r*2);
@@ -77,6 +83,23 @@
       c.fillStyle=tint;c.fillRect(0,0,W,H*2);
       if(withFoam){c.globalAlpha=.7;c.fillStyle=foam;c.fillRect(0,0,W,H*2);}
       c.restore();
+    }
+    function beads(t,seconds){
+      // Carry the last bit of momentum into a slower current. Each bubble
+      // wraps beyond the edge of the glass, with no shared restart frame.
+      const coast=.22*(1-exp(-seconds/.22));
+      for(const [a,b,d,q] of specks){
+        const f=(b+2-.29*t*(1+d))%1;
+        const x=a*W+8*sin(d*18+t*4.55+seconds*(.48+q*.42));
+        const r=1+pow(d,4)*S*.016;
+        const pad=r+.022*S, cycle=H+2*pad;
+        const speed=(8+19*d+4*q)*min(1.5,S/400);
+        const rise=H*.29*(1+d)*coast/1.88 + speed*(seconds-coast);
+        const y=H*f-rise+pad;
+        const top=y-cycle*Math.floor(y/cycle)-pad;
+        bubble(x,top,r);
+        if(q>.7)bubble(x+S*.014,top-S*.016,1+q*S*.004);
+      }
     }
     function velvet(t){
       const level=ease((t-.105)/.9), time=t*13;
@@ -106,12 +129,7 @@
         c.fillStyle=palette(c.createLinearGradient(x-S*.17,0,x+S*.17,0),['#efffa000',j%2?'#efffa017':'#2b45001a','#efffa000']);
         c.fillRect(x-S*.17,0,S*.34,H);
       }
-      for(const [a,b,d,q] of specks){
-        const f=(b+2-.29*t*(1+d))%1;
-        const x=a*W+8*sin(d*18+time*.35),y=H*f;
-        bubble(x,y,1+pow(d,4)*S*.016);
-        if(q>.7)bubble(x+S*.014,y-S*.016,1+q*S*.004);
-      }
+      if(t<1) beads(t,0);
       c.restore();
       if(h>-S*.12){
         for(const [dy,width,color] of [[.014,.026,'#78922955'],[.009,.016,'#e5ec9a'],[.002,.006,'#ffffd0']]){
@@ -218,17 +236,57 @@
       c.clearRect(0,0,W,H);
       if(style==='marble')marble(t);else if(style==='ribbon')ribbon(t);else velvet(t);
     };
+    // Keep the textured matcha surface at its final resolution. Avoid
+    // recalculating gradients, foam and the pour geometry during the offer.
+    function cachePool(){
+      draw(1);
+      poolImage.width=canvas.width;
+      poolImage.height=canvas.height;
+      poolImage.getContext('2d').drawImage(canvas,0,0);
+      beads(1,elapsed);
+    }
+    function drift(time){
+      if(time-previous>=1000/24-1){
+        elapsed+=min(100,time-previous)/1000;
+        previous=time;
+        c.drawImage(poolImage,0,0,W,H);
+        beads(1,elapsed);
+      }
+      id=requestAnimationFrame(drift);
+    }
+    function syncDrift(){
+      if(!finished || !poolImage)return;
+      cancelAnimationFrame(id);
+      if(document.hidden || motion.matches || navigator.connection?.saveData)return;
+      previous=performance.now();
+      id=requestAnimationFrame(drift);
+    }
     const duration=style==='marble'?1740:style==='ribbon'?1440:1880;
     const began=performance.now();
     function frame(time){
       const t=clamp((time-began)/duration);
-      if(t-last>.012||t===1){draw(t);last=t;}
-      if(t<1)id=requestAnimationFrame(frame);
-      else{finished=true;onFull();}
+      if(t<1){
+        if(t-last>.012){draw(t);last=t;}
+        id=requestAnimationFrame(frame);
+        return;
+      }
+      finished=true;
+      if(poolImage)cachePool();
+      else draw(1);
+      syncDrift();
+      onFull();
     }
+    document.addEventListener('visibilitychange',syncDrift);
+    motion.addEventListener('change',syncDrift);
     window.addEventListener('resize',measure);
     id=requestAnimationFrame(frame);
-    return ()=>{cancelAnimationFrame(id);window.removeEventListener('resize',measure);};
+    return ()=>{
+      cancelAnimationFrame(id);
+      window.removeEventListener('resize',measure);
+      document.removeEventListener('visibilitychange',syncDrift);
+      motion.removeEventListener('change',syncDrift);
+      if(poolImage)poolImage.width=poolImage.height=0;
+    };
   }
   window.qtPour={start};
 })();

@@ -13,8 +13,6 @@
 .nav-capsule .btn{order:3;padding:12px 24px}
 .hero,.page-hero:has(.lineup){display:grid;grid-template-columns:46% 54%;padding:clamp(30px,4vw,76px) var(--gutter) clamp(24px,3vw,60px);gap:0;min-height:clamp(510px,43vw,760px);background:var(--blush);overflow:hidden;position:relative}
 .hero .hero-copy{gap:clamp(19px,2vw,36px);align-items:flex-start;text-align:left;z-index:2}
-.hero .hero-copy .eyebrow{display:flex;align-items:center;gap:9px;font-size:clamp(12px,1vw,16px);font-weight:800;letter-spacing:.09em}
-.hero .eyebrow span{font-size:1.7em;line-height:.8}
 .hero .hero-copy h1{color:var(--fir);font-size:clamp(46px,6.05vw,122px);line-height:.94;letter-spacing:-.063em;font-variation-settings:"opsz" 34;white-space:nowrap}
 .mark-you{position:relative}
 .mark-you svg{position:absolute;width:93%;height:.2em;left:.12em;bottom:-.07em;color:#df3981;transform:rotate(-3deg)}
@@ -39,7 +37,6 @@
 .hero+.wave,.page-hero:has(.lineup)+.wave{background:var(--blush);content:url(../motion/blush.svg);height:4.6vw}
 .flavors{padding-top:clamp(30px,4vw,72px);padding-bottom:clamp(40px,5vw,76px)}
 .flavors h2,.shop>h2,.variety h2{font-size:clamp(38px,4.5vw,85px);letter-spacing:-.055em}
-.flavors .flavor-intro{margin:14px 0 36px;font-size:18px}
 .flavor-grid{gap:clamp(12px,1.4vw,24px)}
 [data-tone=strawberry]{--tone:#ffd5e2;--shadow:#f4abc1}
 [data-tone=peach]{--tone:#ffe3cd;--shadow:#fdb79f}
@@ -51,7 +48,8 @@
 .flavor-card>a:first-child img{width:90%;height:100%;aspect-ratio:auto}
 .spin{color:var(--fir);position:relative;display:block;border:0;background:none;width:100%;height:100%;padding:0;touch-action:pan-y;cursor:grab;overflow:hidden}
 .spin:active{cursor:grabbing}
-.flavor-card>.spin{height:auto;flex:none}
+.flavor-card>.spin{height:auto;flex:none;cursor:pointer;touch-action:manipulation}
+.flavor-card>a:first-child:focus-visible{outline:3px solid var(--fir);outline-offset:4px}
 .spin .still,.spin canvas,.gallery-main .spin img,.product-card .art .spin img{position:absolute;inset:0!important;width:100%!important;height:100%!important;max-height:none;aspect-ratio:auto!important;object-fit:contain;transform:none!important;filter:none;pointer-events:none}
 .spin.moving img{visibility:hidden}
 .spin-label{position:absolute;top:12px;right:14px;display:flex;align-items:center;gap:2px;font:700 12px Figtree,sans-serif;letter-spacing:-.04em}
@@ -107,7 +105,6 @@
 .hero,.page-hero:has(.lineup){grid-template-columns:100%;padding-top:24px;padding-bottom:8px;gap:12px;min-height:0}
 .hero .hero-copy{gap:17px;align-items:center;text-align:center}
 .hero .hero-copy h1{font-size:min(12.35vw,77px)}
-.hero .hero-copy .eyebrow{font-size:11px;display:flex}
 .hero .hero-copy .lead{font-size:17px;max-width:32ch;line-height:1.3}
 .hero .hero-copy>.btn{font-size:16px;min-height:48px;padding:13px 24px;gap:16px}
 .hero .hero-highlights{gap:3.5vw;margin:0}
@@ -116,7 +113,6 @@
 .showcase{width:114%;margin:0 0 0 -7%}
 .replay{width:36px;height:36px;right:9%;bottom:2%}
 .flavors h2,.shop>h2,.variety h2{font-size:clamp(32px,8.7vw,48px);text-wrap:balance}
-.flavors .flavor-intro{margin:10px 0 23px;font-size:15px}
 .flavor-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
 .flavor-card{gap:5px}
 .flavor-card>.spin,.flavor-card>a:first-child{border-radius:15px;aspect-ratio:.82;margin-bottom:6px}
@@ -142,7 +138,6 @@
 }
 @media(max-width:380px){.nav-capsule{gap:9px}.bag-trigger{padding:8px 11px;font-size:12px}.menu-trigger{font-size:0;gap:0}.flavor-card p{font-size:12px}}
 
-.flavors .flavor-intro{text-align:center;margin-inline:auto}
 .nav-capsule .plain.bag-trigger{width:auto}
 @media(max-width:760px){.site-header .nav-capsule .plain.bag-trigger{padding:0 13px}}
 .spin canvas,.spin .still{mask-image:linear-gradient(90deg,transparent,#000 8%,#000 86%,transparent)}
@@ -177,6 +172,16 @@ main :is(#flavors,#shop,#trio,#products){scroll-margin:0}
   body:has(.mobile-shop-bar:not([hidden])) #life .carousel-controls{padding-bottom:0}
 }
 
+/* Use a consistent stroked arrow instead of a platform-specific glyph. */
+.diagonal {
+  --arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 15 15 3M4.5 3H15v10.5'/%3E%3C/svg%3E");
+  width: .88em;
+  height: .88em;
+  flex: none;
+  background: currentColor;
+  -webkit-mask: var(--arrow) center/contain no-repeat;
+  mask: var(--arrow) center/contain no-repeat;
+}
 /* Keep both rows of Connect aligned with Shop and Learn on phones and tablets. */
 .footer .connect .mobile-only { display: none; }
 .footer-grid > .connect:not(:first-child) > .network { display: block; padding-block: 6px; }
@@ -211,7 +216,7 @@ main :is(#flavors,#shop,#trio,#products){scroll-margin:0}
   }
   .connect h3 span { font: 600 14px/1.4 var(--font-body); letter-spacing: 0; color: var(--pale); }
   .footer-grid > .connect:not(:first-child) > .network { display: flex; gap: 6px; }
-  .connect .network .mobile-only { color: var(--lime); font-size: 17px; }
+  .connect .network .diagonal { color: var(--pale); font-size: 16px; }
   .footer-grid > .connect:last-child > .crew-link {
     grid-column: 1 / -1;
     justify-content: space-between;

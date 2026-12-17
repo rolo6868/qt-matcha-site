@@ -31,7 +31,7 @@
     <link rel="stylesheet" href="css/brand-core.css?v=a11y-2" />
     <link rel="stylesheet" href="css/intro.css?v=qt-a1" />
     <link rel="stylesheet" href="css/crew-band.css?v=qt-a1" />
-    <script src="js/pour.js?v=qt-a1" defer></script>
+    <script src="js/pour.js?v=qt-mobile2" defer></script>
     <script src="js/intro.js?v=qt-a1" defer></script>
     <script src="js/main.js?v=first-batch-3" defer></script>
     <script src="js/brand-core.js?v=qt-a1" defer></script>
@@ -71,10 +71,10 @@
   ]
 }
   </script>
-<link rel="stylesheet" href="css/refresh.css?v=qt-a1">
+<link rel="stylesheet" href="css/refresh.css?v=qt-mobile2">
 <link rel="stylesheet" href="css/home-motion.css?v=qt-a1">
 <link rel="stylesheet" href="css/packet-motion.css?v=qt-a1">
-<script defer src="js/refresh.js?v=qt-a1"></script>
+<script defer src="js/refresh.js?v=qt-mobile2"></script>
   </head>
   <body data-disable-popup>
     <!-- Lift baked-in shadows on packet renders without changing their artwork or alpha. -->
@@ -130,14 +130,14 @@
       </div>
       <p class="eyebrow">A LITTLE GOOD ENERGY STARTS HERE.</p>
       <nav aria-label="Explore qt" class="drawer-links">
-        <a href="shop.html"><span>Shop</span><span aria-hidden="true">↗</span></a>
-        <a href="why-iron.html"><span>Why iron?</span><span aria-hidden="true">↗</span></a>
-        <a href="story.html"><span>Our story</span><span aria-hidden="true">↗</span></a>
-        <a href="#ingredients"><span>What’s inside</span><span aria-hidden="true">↗</span></a>
-        <a href="faq.html"><span>FAQ</span><span aria-hidden="true">↗</span></a>
-        <a href="subscribe.html"><span>Subscribe &amp; save</span><span aria-hidden="true">↗</span></a>
-        <a href="#life"><span>qt in real life</span><span aria-hidden="true">↗</span></a>
-        <a href="creators.html"><span>Creator crew</span><span aria-hidden="true">↗</span></a>
+        <a href="shop.html"><span>Shop</span><span class="diagonal" aria-hidden="true"></span></a>
+        <a href="why-iron.html"><span>Why iron?</span><span class="diagonal" aria-hidden="true"></span></a>
+        <a href="story.html"><span>Our story</span><span class="diagonal" aria-hidden="true"></span></a>
+        <a href="#ingredients"><span>What’s inside</span><span class="diagonal" aria-hidden="true"></span></a>
+        <a href="faq.html"><span>FAQ</span><span class="diagonal" aria-hidden="true"></span></a>
+        <a href="subscribe.html"><span>Subscribe &amp; save</span><span class="diagonal" aria-hidden="true"></span></a>
+        <a href="#life"><span>qt in real life</span><span class="diagonal" aria-hidden="true"></span></a>
+        <a href="creators.html"><span>Creator crew</span><span class="diagonal" aria-hidden="true"></span></a>
       </nav>
       <a class="menu-feature" href="#shop" data-select-flavor="variety"
         ><img
@@ -164,7 +164,6 @@
     <main id="main">
       <section class="hero section-pad">
         <div class="hero-copy">
-          <p class="eyebrow"><span aria-hidden="true">✳</span> YOUR DAILY QT</p>
           <h1>Matcha that<br />loves <span class="mark-you">you<svg viewBox="0 0 154 22" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M2 16Q56 -5 149 6Q157 8 151 12Q75 6 9 22Q-1 23 2 16"/></svg></span> back.</h1>
           <p class="lead">
             Real matcha meets strawberry, white peach and lemon yuzu. Just add water.
@@ -218,12 +217,12 @@
       />
       <section class="flavors section-pad" id="flavors">
         <h2>Find your flavor. Or try them all.</h2>
-        <p class="flavor-intro">Tap a tube to give it a spin.</p>
         <div class="flavor-grid">
-          <article class="flavor-card" data-tone="strawberry"><button type="button" class="spin" data-spin="strawberry" aria-label="Spin the Strawberry tube">
- <img loading="lazy" class="still" src="motion/strawberry.webp" width="810" height="999" alt="Strawberry qt matcha tube">
- <canvas width="420" height="518" aria-hidden="true" hidden></canvas>
-</button>
+          <article class="flavor-card" data-tone="strawberry">
+            <a class="spin" href="#shop" data-spin="strawberry" data-select-flavor="strawberry" aria-label="Shop Strawberry">
+              <img loading="lazy" class="still" src="motion/strawberry.webp" width="810" height="999" alt="Strawberry qt matcha tube">
+              <canvas width="420" height="518" aria-hidden="true" hidden></canvas>
+            </a>
             <h3>Strawberry</h3>
             <p>Sweet berry, smooth finish.</p>
             <p class="card-price">$24.79 · 10 packets</p>
@@ -234,10 +233,11 @@
               >Shop Strawberry →</a
             >
           </article>
-          <article class="flavor-card" data-tone="peach"><button type="button" class="spin" data-spin="peach" aria-label="Spin the White Peach tube">
- <img loading="lazy" class="still" src="motion/peach.webp" width="810" height="999" alt="White Peach qt matcha tube">
- <canvas width="420" height="518" aria-hidden="true" hidden></canvas>
-</button>
+          <article class="flavor-card" data-tone="peach">
+            <a class="spin" href="#shop" data-spin="peach" data-select-flavor="peach" aria-label="Shop White Peach">
+              <img loading="lazy" class="still" src="motion/peach.webp" width="810" height="999" alt="White Peach qt matcha tube">
+              <canvas width="420" height="518" aria-hidden="true" hidden></canvas>
+            </a>
             <h3>White Peach</h3>
             <p>Soft, juicy and mellow.</p>
             <p class="card-price">$24.79 · 10 packets</p>
@@ -248,10 +248,11 @@
               >Shop White Peach →</a
             >
           </article>
-          <article class="flavor-card" data-tone="yuzu"><button type="button" class="spin" data-spin="yuzu" aria-label="Spin the Lemon Yuzu tube">
- <img loading="lazy" class="still" src="motion/yuzu.webp" width="810" height="999" alt="Lemon Yuzu qt matcha tube">
- <canvas width="420" height="518" aria-hidden="true" hidden></canvas>
-</button>
+          <article class="flavor-card" data-tone="yuzu">
+            <a class="spin" href="#shop" data-spin="yuzu" data-select-flavor="yuzu" aria-label="Shop Lemon Yuzu">
+              <img loading="lazy" class="still" src="motion/yuzu.webp" width="810" height="999" alt="Lemon Yuzu qt matcha tube">
+              <canvas width="420" height="518" aria-hidden="true" hidden></canvas>
+            </a>
             <h3>Lemon Yuzu</h3>
             <p>Bright, zesty citrus.</p>
             <p class="card-price">$24.79 · 10 packets</p>
@@ -263,8 +264,7 @@
             <a
               href="#shop"
               data-select-flavor="variety"
-              tabindex="-1"
-              aria-hidden="true"
+              aria-label="Shop Variety Pack"
               ><img
                 src="images/brand-core/12c63-960.webp"
                 alt=""
@@ -912,8 +912,8 @@
         </div>
         <div class="connect">
           <h3>Connect <span class="mobile-only">@sipqtmatcha</span></h3>
-          <a class="network" href="https://www.instagram.com/sipqtmatcha/" rel="noopener" target="_blank">Instagram<span class="network-name">&nbsp;@sipqtmatcha</span><span class="mobile-only" aria-hidden="true">↗</span></a>
-          <a class="network" href="https://www.tiktok.com/@sipqtmatcha" rel="noopener" target="_blank">TikTok<span class="network-name">&nbsp;@sipqtmatcha</span><span class="mobile-only" aria-hidden="true">↗</span></a>
+          <a class="network" href="https://www.instagram.com/sipqtmatcha/" rel="noopener" target="_blank">Instagram<span class="network-name">&nbsp;@sipqtmatcha</span><span class="mobile-only diagonal" aria-hidden="true"></span></a>
+          <a class="network" href="https://www.tiktok.com/@sipqtmatcha" rel="noopener" target="_blank">TikTok<span class="network-name">&nbsp;@sipqtmatcha</span><span class="mobile-only diagonal" aria-hidden="true"></span></a>
           <a href="contact.html">Contact us</a>
           <a href="#club">The qt club</a>
           <a class="crew-link" href="creators.html">Join the creator crew <span class="mobile-only" aria-hidden="true">→</span></a>
