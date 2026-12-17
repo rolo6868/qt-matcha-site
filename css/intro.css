@@ -1,60 +1,58 @@
-/* First-visit "pour" intro. Shown once per browser (localStorage qt_intro_seen). */
-.qt-intro {
-  position: fixed; inset: 0; z-index: 200;
-  height: 100dvh;
-  display: flex; flex-direction: column; align-items: center;
-  padding: 24px;
-  background: transparent;
-  overflow-y: auto; overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
+.qt-intro[open]{
+  position:fixed;inset:0;display:flex;width:100%;height:100dvh;max-width:none;max-height:none;
+  border:0;margin:0;padding:20px;background:transparent;color:var(--fir);
+  overflow-y:auto;overscroll-behavior:contain;isolation:isolate;transition:opacity .35s;
 }
-.qt-intro[hidden] { display: none !important; }
-.qt-intro .pour-canvas {
-  position: fixed; inset: 0; width: 100%; height: 100dvh; display: block;
-  transition: transform .9s cubic-bezier(.6,0,.9,.6), opacity .9s ease;
+.qt-intro::backdrop{background:transparent}
+.qt-intro[open].is-full::backdrop{background:#74932f}
+.qt-intro .pour-canvas{position:fixed;inset:0;width:100%;height:100dvh;pointer-events:none}
+.qt-intro .skip-pour,.qt-intro .offer-x,.qt-intro .browse{
+  font:700 15px var(--font-body);color:inherit;border:0;cursor:pointer;
+  min-height:44px;border-radius:40px;background:var(--cream)
 }
-.qt-intro.is-draining .pour-canvas { transform: translateY(100%); opacity: .9; }
-/* the card */
-.qt-intro .intro-card {
-  position: relative; z-index: 2;
-  margin: auto; flex: none;               /* safe centering: scrolls instead of clipping when taller than the viewport */
-  width: min(520px, 100%);
-  background: var(--cream); color: var(--ink);
-  border-radius: 28px; padding: 34px 30px 26px;
-  box-shadow: 0 30px 80px #2e4b2140;
-  text-align: center;
-  opacity: 0; transform: translateY(28px) scale(.98);
-  transition: opacity .5s ease, transform .6s cubic-bezier(.2,.8,.2,1);
+.qt-intro .skip-pour{position:fixed;top:20px;right:20px;z-index:3;padding:0 18px;box-shadow:0 3px 20px #172d141a}
+.qt-intro .intro-card{
+  z-index:2;position:relative;flex:none;margin:auto;width:min(840px,100%);display:grid;grid-template-columns:46% 54%;
+  border-radius:32px;overflow:hidden;background:var(--cream);text-align:center;
+  opacity:0;transform:translateY(18px) scale(.97);box-shadow:0 20px 60px #16270033;
+  transition:opacity .3s,transform .48s cubic-bezier(.2,.8,.25,1)
 }
-.qt-intro.is-full .intro-card { opacity: 1; transform: none; }
-.qt-intro .intro-card .close-button { position: absolute; top: 12px; right: 12px; }
-.qt-intro .intro-card img { width: 150px; height: auto; margin: -8px auto 6px; transform: rotate(-8deg); filter: url(#packet-shadow-lift); }
-.qt-intro .intro-card .eyebrow { font-size: 11px; margin-bottom: 8px; }
-.qt-intro .intro-card h2 { font-size: clamp(32px, 6vw, 44px); line-height: 1.02; margin-bottom: 12px; }
-.qt-intro .intro-card p { font-size: 17px; line-height: 1.5; }
-.qt-intro .intro-form { display: grid; gap: 10px; margin-top: 20px; text-align: left; }
-.qt-intro .intro-form label { font-weight: 600; font-size: 14px; }
-.qt-intro .intro-form input { width: 100%; padding: 15px 18px; border: 1px solid var(--ink); border-radius: 12px; background: #fff; color: var(--ink); font: inherit; font-size: 16px; }
-.qt-intro .intro-form input:focus-visible { outline: 3px solid var(--pink-hot); outline-offset: 3px; }
-.qt-intro .intro-form .btn { justify-content: center; }
-.qt-intro .intro-fine { font-size: 12px; color: #3e5734; margin-top: 12px; }
-.qt-intro .intro-skip { display: inline-block; margin-top: 14px; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; background: none; padding: 8px; min-height: 44px; }
-
-@media (prefers-reduced-motion: reduce) {
-  .qt-intro .pour-canvas, .qt-intro .intro-card { transition: none; }
+.qt-intro:not(.is-full) .intro-card{visibility:hidden}
+.qt-intro.is-full .intro-card{opacity:1;transform:none}
+.qt-intro[open].leave{opacity:0}
+.qt-intro[open].leave::backdrop{background:none}
+.qt-intro.leave .intro-card{opacity:0;transform:translateY(16px)}
+.qt-intro .offer-x{position:absolute;right:10px;top:10px;font:400 31px/1 var(--font-body);width:44px;z-index:2}
+.qt-intro .offer-pic{position:relative;min-height:100%;background:var(--pink)}
+.qt-intro .offer-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:53% 58%}
+.qt-intro .saving{position:absolute;left:7%;top:6%;display:grid;place-content:center;background:var(--lime);width:112px;aspect-ratio:1;
+  border-radius:50%;transform:rotate(-13deg);font:800 34px/.87 var(--font-display);letter-spacing:-.055em;
+  outline:2px solid var(--fir);outline-offset:-7px}
+.qt-intro .offer-copy{padding:56px clamp(24px,4vw,52px) 22px}
+.qt-intro .offer-copy h2{font-size:clamp(48px,6vw,76px);line-height:.91;letter-spacing:-.062em;margin:18px 0}
+.qt-intro .offer-copy p{font-size:17px;line-height:1.38;margin-inline:auto;max-width:31ch}
+.qt-intro .offer-copy .eyebrow{font-size:12px;font-weight:800;letter-spacing:.1em}
+.qt-intro .offer-copy .intro-fine{font-size:12px;margin-top:12px;max-width:41ch}
+.qt-intro .intro-form{display:grid;gap:10px;margin:24px 0 0}
+.qt-intro .intro-form input,.qt-intro .intro-form .btn{display:block;box-sizing:border-box;width:100%;min-height:54px;border-radius:40px;padding:13px 20px;font:600 16px var(--font-body);color:inherit}
+.qt-intro .intro-form input{border:1px solid #213f2470;background:white}
+.qt-intro .intro-form .btn{background:var(--fir);color:var(--cream)}
+.qt-intro .intro-form .btn:hover,.qt-intro .offer-x:hover{background:var(--lime);color:var(--fir)}
+.qt-intro .browse{margin-top:4px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:680px){
+ .qt-intro[open]{padding:14px}
+ .qt-intro .intro-card{display:block;max-width:420px;border-radius:23px}
+ .qt-intro .offer-pic{height:clamp(106px,24svh,190px);min-height:0}
+ .qt-intro .offer-pic img{object-position:50% 59%}
+ .qt-intro .offer-copy{padding:22px 22px 10px}
+ .qt-intro .saving{font-size:25px;width:80px;top:14%;left:5%}
+ .qt-intro .offer-copy h2{font-size:44px;margin:10px 0}
+ .qt-intro .offer-copy h2 br{display:none}
+ .qt-intro .offer-copy p{font-size:15px}
+ .qt-intro .offer-copy .eyebrow{font-size:10px}
+ .qt-intro .intro-form{margin-top:18px}
+ .qt-intro .intro-form input,.qt-intro .intro-form .btn{min-height:48px}
 }
-@media (max-width: 480px) {
-  .qt-intro { padding: 16px; }
-  .qt-intro .intro-card { padding: 22px 18px 16px; border-radius: 22px; }
-  .qt-intro .intro-card img { width: 86px; margin: -4px auto 2px; }
-  .qt-intro .intro-card .eyebrow { font-size: 10px; margin-bottom: 6px; }
-  .qt-intro .intro-card h2 { font-size: 30px; margin-bottom: 8px; }
-  .qt-intro .intro-card p { font-size: 15px; }
-  .qt-intro .intro-form { margin-top: 14px; gap: 8px; }
-  .qt-intro .intro-form input { padding: 13px 16px; }
-  .qt-intro .intro-form .btn { min-height: 50px; padding: 12px 20px; }
-  .qt-intro .intro-fine { margin-top: 8px; font-size: 11px; }
-  .qt-intro .intro-skip { margin-top: 6px; }
-}
-@media (max-height: 600px) and (max-width: 480px) { .qt-intro .intro-card img { display: none; } }
+@media(prefers-reduced-motion:reduce){.qt-intro,.qt-intro .intro-card{transition:none!important}}
+.qt-intro::backdrop{backdrop-filter:none}
+.qt-intro :is(.offer-x,.skip-pour):focus-visible{outline-offset:1px}

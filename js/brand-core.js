@@ -29,9 +29,9 @@
   const approvedPhotos = { strawberry: [30, 6, 9, 15, 18, 33], peach: [17, 2, 11, 13, 29, 34], yuzu: [14, 4, 8, 16, 32], variety: [30, 17, 14, 9, 13, 32] };
   const photoDescriptions = {"2": "White Peach qt with an iced matcha at home", "4": "Lemon Yuzu qt and iced matcha in the sunshine", "6": "Strawberry qt beside an open ice-filled bottle", "8": "Lemon Yuzu qt tucked into an everyday routine", "9": "Strawberry qt and an iced matcha moment", "11": "White Peach qt after a workout", "13": "White Peach qt packet held beside a refreshing drink", "14": "Lemon Yuzu qt with a green matcha water bottle", "15": "Strawberry qt and iced matcha during a cozy pause", "16": "Lemon Yuzu qt and a daily matcha break", "17": "White Peach qt beside a bottle ready to mix", "18": "Strawberry qt on the go", "29": "White Peach qt and iced matcha on the road", "30": "Iced matcha and a Strawberry qt packet in the sunshine", "32": "Lemon Yuzu qt and an iced drink at home", "33": "Strawberry qt during a sunny afternoon break", "34": "White Peach qt and a refreshing little pause"};
   const photoPath = (n, width = 960) => `images/lifestyle/qt-lifestyle-${String(n).padStart(2, "0")}-${width}.webp`;
-  const galleryKeys = () => ["packet", "variety", "lifestyle", ...approvedPhotos[selected].map(n => "photo:" + n)];
+  const galleryKeys = () => [...(selected==="variety"?["tube","packet"]:["open","tube","packet","lifestyle"]), ...approvedPhotos[selected].map(n => "photo:" + n)];
   let selected = "strawberry";
-  let galleryView = "packet";
+  let galleryView = "open";
   const menuToggle = $("#menu-toggle");
   const menu = $("#menu");
   function closeMenu() {
@@ -95,7 +95,26 @@
     const flavor = flavors[selected];
     const isPhoto = view.startsWith("photo:");
     const number = isPhoto ? Number(view.split(":")[1]) : null;
-    if (isPhoto) {
+    const tube = $("#tube-display");
+    const spin = tube.querySelector(".spin");
+    const image = $("#product-image");
+    image.getAnimations?.().forEach(a => { if (a.id === "variety-lift") a.cancel(); });
+    $(".gallery-main").dataset.tone = selected;
+    const rotating = view === "tube" && selected !== "variety";
+    tube.hidden = !rotating;
+    const showTrio = selected === "variety" && view === "packet";
+    $("#gallery-trio").hidden = !showTrio;
+    image.hidden = rotating || showTrio;
+    if (rotating) {
+      spin.dataset.spin = selected;
+      spin.setAttribute("aria-label", "Spin the " + flavor.name + " tube");
+      spin.querySelector("img").src = "motion/"+selected+".webp";
+      spin.querySelector("img").alt = flavor.name + " qt matcha tube";
+    } else if(view === "tube" || view === "open") {
+      image.removeAttribute("srcset");
+      image.src = view === "tube" ? "motion/lineup.webp" : "motion/"+selected+"-open.webp";
+      image.alt = view === "tube" ? "Three qt matcha tubes with their packets" : flavor.name+" tube, opened with packets";
+    } else if (isPhoto) {
       $("#product-image").src = photoPath(number);
       $("#product-image").srcset = `${photoPath(number,480)} 480w, ${photoPath(number)} 960w`;
       $("#product-image").alt = photoDescriptions[number];
@@ -105,6 +124,11 @@
     }
     $("#product-image").classList.toggle("contain", !isPhoto && (view !== "lifestyle" || selected === "variety"));
     $("#product-image").classList.toggle("approved-photo", isPhoto);
+    if (selected === "variety" && view === "tube" && image.animate &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData) {
+      image.animate([{translate:"0 5%", opacity:.6}, {translate:"0 -1%",opacity:1,offset:.66}, {translate:"0 0"}],
+        {id:"variety-lift",duration:700,easing:"cubic-bezier(.22,.7,.36,1)"});
+    }
     const keys = galleryKeys();
     $("#gallery-position").textContent = `Photo ${keys.indexOf(view)+1} of ${keys.length}`;
     $$("[data-gallery]").forEach((button) =>
@@ -124,8 +148,14 @@
       f.name.toUpperCase() + " / YOUR DAILY QT";
     setImage($("#packet-thumbnail"), f.packet);
     setImage($("#lifestyle-thumbnail"), f.lifestyle);
+    $("#purchase-name").textContent = f.name;
+    $("#tube-thumb").src = "motion/"+(key === "variety"?"lineup":key)+".webp";
+    $('[data-gallery="tube"]').setAttribute('aria-label', key === 'variety'?'View three tubes':'View tube');
+    if(key !== "variety") $("#open-thumb").src = "motion/"+key+"-open.webp";
+    for (const name of ["open","lifestyle"]) $('[data-gallery="'+name+'"]').hidden = key === "variety";
     renderPhotoThumbnails();
-    updateGallery("packet");
+    updateGallery(key === "variety" ? "tube" : "open");
+    $("#quantity").dispatchEvent(new Event("input"));
   }
   $$("[data-select-flavor]").forEach((a) =>
     a.addEventListener("click", () => selectFlavor(a.dataset.selectFlavor)),
@@ -166,7 +196,8 @@
   let touchStart = null;
   $(".gallery-main").addEventListener("touchstart", event => { const t=event.changedTouches[0]; touchStart={x:t.clientX,y:t.clientY}; }, {passive:true});
   $(".gallery-main").addEventListener("touchend", event => { if (!touchStart) return; const t=event.changedTouches[0], dx=t.clientX-touchStart.x, dy=t.clientY-touchStart.y; if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)*1.5) moveGallery(dx<0?1:-1); touchStart=null; }, {passive:true});
-  renderPhotoThumbnails(); updateGallery("packet");
+  $('[data-gallery="variety"]').remove();
+  selectFlavor("strawberry");
   const quantity = $("#quantity");
   function setQuantity(n) {
     quantity.value = Math.max(1, Math.min(99, Math.floor(Number(n)) || 1));
@@ -346,21 +377,23 @@
   const mobileQuery = matchMedia("(max-width: 760px)");
   let heroVisible = true,
     purchaseVisible = false,
+    crewVisible = false,
     footerVisible = false;
   function updateQuickShop() {
     quickShop.hidden =
-      !mobileQuery.matches || heroVisible || purchaseVisible || footerVisible;
+      !mobileQuery.matches || heroVisible || purchaseVisible || crewVisible || footerVisible;
   }
   const quickShopObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.target.matches(".hero")) heroVisible = entry.isIntersecting;
       if (entry.target.matches(".buy-box"))
         purchaseVisible = entry.isIntersecting;
+      if (entry.target.matches("#crew")) crewVisible = entry.isIntersecting;
       if (entry.target.matches(".footer")) footerVisible = entry.isIntersecting;
     });
     updateQuickShop();
   });
-  [$(".hero"), $(".buy-box"), $(".footer")].forEach((el) =>
+  [$(".hero"), $(".buy-box"), $("#crew"), $(".footer")].forEach((el) =>
     quickShopObserver.observe(el),
   );
   mobileQuery.addEventListener("change", updateQuickShop);

@@ -27,21 +27,16 @@
     <meta name="twitter:description" content="Fruit-forward matcha infused with iron, vitamin C, and collagen. Just add water." />
     <meta name="twitter:image" content="https://qtmatcha.com/images/og-qt-matcha.jpg" />
     <meta name="theme-color" content="#f5b1cb" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+
     <link rel="stylesheet" href="css/brand-core.css?v=a11y-2" />
-    <link rel="stylesheet" href="css/intro.css?v=7" />
-    <link rel="stylesheet" href="css/crew-band.css?v=1" />
-    <script src="js/pour.js?v=1" defer></script>
-    <script src="js/intro.js?v=9" defer></script>
+    <link rel="stylesheet" href="css/intro.css?v=qt-a1" />
+    <link rel="stylesheet" href="css/crew-band.css?v=qt-a1" />
+    <script src="js/pour.js?v=qt-a1" defer></script>
+    <script src="js/intro.js?v=qt-a1" defer></script>
     <script src="js/main.js?v=first-batch-3" defer></script>
-    <script src="js/brand-core.js?v=phase1-1" defer></script>
+    <script src="js/brand-core.js?v=qt-a1" defer></script>
     <script src="js/commerce.js?v=3" defer></script>
-  <link rel="stylesheet" href="css/packet-motion.css?v=3"><script src="js/packet-motion.js?v=1" defer></script>  <script type="application/ld+json">
+    <script src="js/packet-motion.js?v=qt-a1" defer></script>  <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -76,7 +71,11 @@
   ]
 }
   </script>
-</head>
+<link rel="stylesheet" href="css/refresh.css?v=qt-a1">
+<link rel="stylesheet" href="css/home-motion.css?v=qt-a1">
+<link rel="stylesheet" href="css/packet-motion.css?v=qt-a1">
+<script defer src="js/refresh.js?v=qt-a1"></script>
+  </head>
   <body data-disable-popup>
     <!-- Lift baked-in shadows on packet renders without changing their artwork or alpha. -->
     <svg class="image-filter-definitions" aria-hidden="true" focusable="false" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
@@ -95,7 +94,7 @@
     <div class="announcement" role="region" aria-label="Announcement">A LITTLE MATCHA. A LOT TO LOVE.</div>
     <header class="site-header">
       <a class="wordmark" href="#" aria-label="qt matcha home">qt matcha</a>
-      <nav class="nav-capsule" aria-label="Main navigation">
+      <nav class="quick-links" aria-label="Discover"><a href="#flavors">Flavors</a><a href="#ingredients">What’s inside</a><a href="story.html">Our story</a><a href="faq.html">FAQ</a></nav><nav class="nav-capsule" aria-label="Main navigation">
         <a class="btn" href="#shop"
           >Shop matcha <span aria-hidden="true">→</span></a
         >
@@ -140,7 +139,7 @@
         <a href="#life"><span>qt in real life</span><span aria-hidden="true">↗</span></a>
         <a href="creators.html"><span>Creator crew</span><span aria-hidden="true">↗</span></a>
       </nav>
-      <a class="menu-feature" href="#choose-flavor" data-select-flavor="variety"
+      <a class="menu-feature" href="#shop" data-select-flavor="variety"
         ><img
           src="images/brand-core/12c63-960.webp"
           alt=""
@@ -165,11 +164,10 @@
     <main id="main">
       <section class="hero section-pad">
         <div class="hero-copy">
-          <p class="eyebrow">YOUR DAILY QT. JUST ADD WATER.</p>
-          <h1>Matcha that<br />loves you back.</h1>
+          <p class="eyebrow"><span aria-hidden="true">✳</span> YOUR DAILY QT</p>
+          <h1>Matcha that<br />loves <span class="mark-you">you<svg viewBox="0 0 154 22" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M2 16Q56 -5 149 6Q157 8 151 12Q75 6 9 22Q-1 23 2 16"/></svg></span> back.</h1>
           <p class="lead">
-            Fruit-forward matcha infused with iron, vitamin C, and collagen.
-            Just add water.
+            Real matcha meets strawberry, white peach and lemon yuzu. Just add water.
           </p>
           <a class="btn" href="#flavors"
             >Find your flavor <span aria-hidden="true">→</span></a
@@ -201,22 +199,15 @@
             </div>
           </div>
         </div>
-        <!-- Replace this image with a video/poster or interactive asset inside the same media container. -->
-        <div class="hero-media" data-asset-slot="hero">
-          <img
-            src="images/lifestyle/qt-lifestyle-30-960.webp"
-            alt="Iced matcha and a Strawberry qt packet in the sunshine"
-            width="1200"
-            height="1200"
-            fetchpriority="high"
-            srcset="
-              images/lifestyle/qt-lifestyle-30-480.webp 480w,
-              images/lifestyle/qt-lifestyle-30-960.webp 960w, images/lifestyle/qt-lifestyle-30-1440.webp 1440w
-            "
-            sizes="(max-width: 760px) 92vw, 46vw"
-            decoding="async"
-          />
-        </div>
+        <div class="showcase">
+<svg class="doodles" viewBox="0 0 700 470" fill="none" aria-hidden="true">
+ <g stroke="currentColor" stroke-width="5" stroke-linecap="round"><path class="rays" d="M57 72l-24 -9M69 57L51 31M89 53l-2 -22"/><path class="heart" d="M632 175q12 -21 26 -21c22 2 4 31 -25 44q-47 -33 -26 -42q10 -2 25 19Z"/></g>
+ <path fill="#fffbed" class="west" d="M50 195q2 22 22 23q-20 4 -22 25q-4 -21 -23 -25q19 -2 23 -23"/><path fill="#fffbed" class="east" d="M650 289q1 16 16 19q-15 2 -16 20q-3 -18 -17 -20q14 -3 17 -19"/><path fill="#fffbed" class="north" d="M480 61q2 15 14 17q-13 2 -14 17q-3 -15 -15 -17q13 -2 15 -17"/>
+</svg><div class="reel lineup" data-reel="lineup">
+ <picture><source media="(prefers-reduced-motion: no-preference)" srcset="motion/closed.webp"><img class="poster" src="motion/lineup.webp" alt="All three qt matcha tubes popping open" fetchpriority="high" /></picture>
+ <video muted playsinline preload="none" aria-hidden="true" data-file="motion/lineup.mp4"></video>
+ <button class="replay" type="button" aria-label="Replay All three qt matcha tubes popping open" title="Replay animation"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 1.6 7M4 4v6h6"/></svg></button>
+ </div></div>
       </section>
       <img
         class="wave"
@@ -227,103 +218,50 @@
       />
       <section class="flavors section-pad" id="flavors">
         <h2>Find your flavor. Or try them all.</h2>
-        <p class="flavor-intro">
-          Delicious matcha meets Strawberry, White Peach, and Lemon Yuzu.
-        </p>
-        <a
-          class="starter-link"
-          href="#choose-flavor"
-          data-select-flavor="variety"
-          >New to qt? <strong>Start with the Variety Pack →</strong></a
-        >
+        <p class="flavor-intro">Tap a tube to give it a spin.</p>
         <div class="flavor-grid">
-          <article class="flavor-card">
-            <a
-              href="#choose-flavor"
-              data-select-flavor="strawberry"
-              tabindex="-1"
-              aria-hidden="true"
-              ><img
-                src="images/brand-core/7036c-960.webp"
-                alt=""
-                loading="lazy"
-                width="310"
-                height="244"
-                srcset="
-                  images/brand-core/7036c-480.webp 480w,
-                  images/brand-core/7036c-960.webp 960w
-                "
-                sizes="(max-width: 760px) 44vw, 22vw"
-                decoding="async"
-            /></a>
+          <article class="flavor-card" data-tone="strawberry"><button type="button" class="spin" data-spin="strawberry" aria-label="Spin the Strawberry tube">
+ <img loading="lazy" class="still" src="motion/strawberry.webp" width="810" height="999" alt="Strawberry qt matcha tube">
+ <canvas width="420" height="518" aria-hidden="true" hidden></canvas>
+</button>
             <h3>Strawberry</h3>
-            <p>Bright strawberry flavor meets real matcha.</p>
+            <p>Sweet berry, smooth finish.</p>
             <p class="card-price">$24.79 · 10 packets</p>
             <a
               class="btn small"
-              href="#choose-flavor"
+              href="#shop"
               data-select-flavor="strawberry"
               >Shop Strawberry →</a
             >
           </article>
-          <article class="flavor-card">
-            <a
-              href="#choose-flavor"
-              data-select-flavor="peach"
-              tabindex="-1"
-              aria-hidden="true"
-              ><img
-                src="images/brand-core/93690-960.webp"
-                alt=""
-                loading="lazy"
-                width="310"
-                height="244"
-                srcset="
-                  images/brand-core/93690-480.webp 480w,
-                  images/brand-core/93690-960.webp 960w
-                "
-                sizes="(max-width: 760px) 44vw, 22vw"
-                decoding="async"
-            /></a>
+          <article class="flavor-card" data-tone="peach"><button type="button" class="spin" data-spin="peach" aria-label="Spin the White Peach tube">
+ <img loading="lazy" class="still" src="motion/peach.webp" width="810" height="999" alt="White Peach qt matcha tube">
+ <canvas width="420" height="518" aria-hidden="true" hidden></canvas>
+</button>
             <h3>White Peach</h3>
-            <p>Soft, juicy peach flavor meets real matcha.</p>
+            <p>Soft, juicy and mellow.</p>
             <p class="card-price">$24.79 · 10 packets</p>
             <a
               class="btn small"
-              href="#choose-flavor"
+              href="#shop"
               data-select-flavor="peach"
               >Shop White Peach →</a
             >
           </article>
-          <article class="flavor-card">
-            <a
-              href="#choose-flavor"
-              data-select-flavor="yuzu"
-              tabindex="-1"
-              aria-hidden="true"
-              ><img
-                src="images/brand-core/d1e3c-960.webp"
-                alt=""
-                loading="lazy"
-                width="310"
-                height="244"
-                srcset="
-                  images/brand-core/d1e3c-480.webp 480w,
-                  images/brand-core/d1e3c-960.webp 960w
-                "
-                sizes="(max-width: 760px) 44vw, 22vw"
-                decoding="async"
-            /></a>
+          <article class="flavor-card" data-tone="yuzu"><button type="button" class="spin" data-spin="yuzu" aria-label="Spin the Lemon Yuzu tube">
+ <img loading="lazy" class="still" src="motion/yuzu.webp" width="810" height="999" alt="Lemon Yuzu qt matcha tube">
+ <canvas width="420" height="518" aria-hidden="true" hidden></canvas>
+</button>
             <h3>Lemon Yuzu</h3>
-            <p>Bright lemon-yuzu flavor meets real matcha.</p>
+            <p>Bright, zesty citrus.</p>
             <p class="card-price">$24.79 · 10 packets</p>
-            <a class="btn small" href="#choose-flavor" data-select-flavor="yuzu"
+            <a class="btn small" href="#shop" data-select-flavor="yuzu"
               >Shop Lemon Yuzu →</a
             >
           </article>
-          <article class="flavor-card">
+          <article class="flavor-card" data-tone="variety">
             <a
-              href="#choose-flavor"
+              href="#shop"
               data-select-flavor="variety"
               tabindex="-1"
               aria-hidden="true"
@@ -346,11 +284,11 @@
               <strong aria-hidden="true">start<br />here</strong>
             </span>
             <h3>Variety Pack</h3>
-            <p>Try all three. Find your daily favorite.</p>
+            <p>Ten of each flavor.</p>
             <p class="card-price">$70.64 · 30 packets</p>
             <a
               class="btn small"
-              href="#choose-flavor"
+              href="#shop"
               data-select-flavor="variety"
               >Shop Variety Pack →</a
             >
@@ -441,21 +379,28 @@
           </article>
         </div>
       </section>
-      <img
-        class="wave tall"
-        src="images/brand-core/0c15c.svg"
-        alt=""
-        width="1440"
-        height="80"
-      />
-<section class="journey" id="packet" aria-label="More in every little packet"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="lift" color-interpolation-filters="sRGB"><feComponentTransfer><feFuncR type="gamma" exponent=".78"/><feFuncG type="gamma" exponent=".78"/><feFuncB type="gamma" exponent=".78"/></feComponentTransfer></filter><linearGradient id="ribbon-color" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8fae3c"/><stop offset=".38" stop-color="#e2f397"/><stop offset=".65" stop-color="#a8cb4b"/><stop offset="1" stop-color="#c5e748"/></linearGradient><symbol id="berry" viewBox="0 0 80 100"><path d="M40 21C-6 0 1 66 40 96C79 66 86 0 40 21" fill="#e34a42"/><path d="M40 29Q13 26 10 11Q29 8 37 20Q25 2 40 0Q49 7 43 20Q62 3 74 13Q61 30 40 29" fill="#7b9d40"/><g fill="#fff0c2"><ellipse cx="24" cy="36" rx="2" ry="4"/><ellipse cx="43" cy="39" rx="2" ry="4"/><ellipse cx="61" cy="35" rx="2" ry="4"/><ellipse cx="17" cy="52" rx="2" ry="4"/><ellipse cx="35" cy="56" rx="2" ry="4"/><ellipse cx="53" cy="53" rx="2" ry="4"/><ellipse cx="29" cy="72" rx="2" ry="4"/><ellipse cx="47" cy="73" rx="2" ry="4"/></g></symbol></defs></svg><div class="stage"><div class="topline"><span>SCROLL TO EXPLORE</span><span id="counter">01 / 04</span></div><h2 class="reveal-title">MORE IN EVERY<br>LITTLE PACKET.</h2><div class="copy" aria-live="off"><article class="chapter">More in every little packet.</article><article class="chapter">Matcha that loves you back.</article><article class="chapter">Iron-infused. Vitamin C. Collagen.</article><article class="chapter">One daily qt.</article></div><div class="art" aria-hidden="true"><svg class="ribbon" viewBox="0 0 700 700"><path pathLength="1" d="M335 220 C480 195 560 120 405 104 C130 67 119 250 306 269 C584 307 600 440 446 488"/><path class="fine" pathLength="1" d="M335 215 C480 190 560 115 405 99 C130 62 119 245 306 264 C584 302 600 435 446 483"/></svg><div class="packet"><img class="body" src="images/brand-core/7036c-960.webp" alt=""><img class="cap" src="images/brand-core/7036c-960.webp" alt=""></div><svg class="berry b1"><use href="#berry"/></svg><svg class="berry b2"><use href="#berry"/></svg><svg class="berry b3"><use href="#berry"/></svg><span class="tag t1"><span class="badge-symbol" aria-hidden="true">✦</span><span>IRON<small>INFUSED</small></span></span><span class="tag t2"><span class="badge-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M5.6 18.4L18.4 5.6"/></svg></span><span>VITAMIN C</span></span><span class="tag t3"><span class="badge-symbol" aria-hidden="true">+</span><span>COLLAGEN</span></span></div><div class="bottom"><p class="signoff">ONE DAILY QT.</p><div class="steps"><button data-step="0">01 · PACKET</button><button data-step="1">02 · OPEN</button><button data-step="2">03 · INSIDE</button><button data-step="3">04 · DAILY QT</button></div><span class="hint">Scroll to unfold ↓</span></div></div></section>
-      <img
-        class="wave tall"
-        src="images/brand-core/d6f26.svg"
-        alt=""
-        width="1440"
-        height="80"
-      />
+      <svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" class="wave tall qt-edge" style="background: var(--lime);"><path d="M0 37.5C158.4 -12.5 259.2 -12.5 417.6 37.5C576 87.5 691.2 87.5 849.6 37.5C1008 -12.5 1123.2 -12.5 1281.6 37.5C1353.6 59.5 1411.2 63.5 1440 55.5V80H0Z" fill="#f9f8f1"></path></svg>
+      <section class="qt-design sketch" id="packet" data-chosen="strawberry" aria-labelledby="formula-heading">
+        <h2 id="formula-heading">More in every <span>little packet.</span></h2>
+        <div class="qt-stage">
+          <div class="qt-single"><img class="qt-sachet" width="1080" height="1350" alt="Strawberry qt matcha packet" loading="lazy" src="motion/stick-strawberry.webp"></div>
+          <svg class="marks wide-ink" viewBox="0 0 1080 430" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="draw" pathLength="1" d="M437 128Q384 70 287 106M308 83L285 106L318 114"></path><path class="draw" pathLength="1" d="M414 275C361 262 365 339 291 320M308 339L288 319L317 308"></path><path class="draw" pathLength="1" d="M677 130Q729 74 796 105M779 80L798 106L769 112"></path><path class="draw" pathLength="1" d="M638 305Q711 353 792 308M776 333L795 306L764 304"></path><g transform="translate(511 65) rotate(-3) scale(0.9)"><path class="draw" pathLength="1" d="M-28 1L-51 -6 M-17 -16L-34 -38 M2 -23L-2 -46"></path></g><g class="spark tint" transform="translate(660 361) scale(0.875)"><path d="M0 -24 Q2 -3 21 0 Q2 2 0 24 Q-3 2 -21 0 Q-3 -3 0 -24Z" fill="currentColor" stroke="none"></path></g><g class="spark " transform="translate(682 378) scale(0.375)"><path d="M0 -24 Q2 -3 21 0 Q2 2 0 24 Q-3 2 -21 0 Q-3 -3 0 -24Z" fill="currentColor" stroke="none"></path></g><g class="spark tint" transform="translate(425 186) scale(0.7916666666666666)"><path d="M0 -24 Q2 -3 21 0 Q2 2 0 24 Q-3 2 -21 0 Q-3 -3 0 -24Z" fill="currentColor" stroke="none"></path></g><g class="spark " transform="translate(403 203) scale(0.3333333333333333)"><path d="M0 -24 Q2 -3 21 0 Q2 2 0 24 Q-3 2 -21 0 Q-3 -3 0 -24Z" fill="currentColor" stroke="none"></path></g><g class="spark " transform="translate(681 55) scale(0.5416666666666666)"><path d="M0 -24 Q2 -3 21 0 Q2 2 0 24 Q-3 2 -21 0 Q-3 -3 0 -24Z" fill="currentColor" stroke="none"></path></g></svg>
+          <svg class="marks phone-ink" viewBox="0 0 384 340" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="draw" pathLength="1" d="M137 109Q110 83 80 95M89 84L79 95L94 99"></path><path class="draw" pathLength="1" d="M123 220Q104 248 74 235M86 232L73 235L80 248"></path><path class="draw" pathLength="1" d="M264 123Q286 93 315 110M306 97L316 110L301 112"></path><path class="draw" pathLength="1" d="M242 238Q268 260 307 244M295 240L308 243L301 255"></path><g transform="translate(167 40) rotate(1) scale(0.53)"><path class="draw" pathLength="1" d="M-28 1L-51 -6 M-17 -16L-34 -38 M2 -23L-2 -46"></path></g><g class="spark tint" transform="translate(248 285) scale(0.5416666666666666)"><path d="M0 -24 Q2 -3 21 0 Q2 2 0 24 Q-3 2 -21 0 Q-3 -3 0 -24Z" fill="currentColor" stroke="none"></path></g><g class="spark " transform="translate(263 296) scale(0.25)"><path d="M0 -24 Q2 -3 21 0 Q2 2 0 24 Q-3 2 -21 0 Q-3 -3 0 -24Z" fill="currentColor" stroke="none"></path></g><g class="spark tint" transform="translate(122 156) scale(0.5)"><path d="M0 -24 Q2 -3 21 0 Q2 2 0 24 Q-3 2 -21 0 Q-3 -3 0 -24Z" fill="currentColor" stroke="none"></path></g><g class="spark " transform="translate(106 170) scale(0.25)"><path d="M0 -24 Q2 -3 21 0 Q2 2 0 24 Q-3 2 -21 0 Q-3 -3 0 -24Z" fill="currentColor" stroke="none"></path></g><g class="spark " transform="translate(276 56) scale(0.3333333333333333)"><path d="M0 -24 Q2 -3 21 0 Q2 2 0 24 Q-3 2 -21 0 Q-3 -3 0 -24Z" fill="currentColor" stroke="none"></path></g></svg>
+          <div class="benefits" role="list">
+            <div class="benefit item-0" role="listitem">
+              <svg width="58" height="58" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="29" fill="#2e4b21"></circle><path fill="#f9f8f1" d="M22 37C10 18 33 19 43 12C42 34 34 42 24 38L36 21Q24 31 19 44L16 43Z"></path></svg>
+            Real matcha
+          </div>
+            <div class="benefit item-1" role="listitem"><img src="images/brand-core/19572.svg" width="58" height="58" alt="" aria-hidden="true">Iron</div>
+            <div class="benefit item-2" role="listitem"><img src="images/brand-core/38b1e.svg" width="58" height="58" alt="" aria-hidden="true">Vitamin C</div>
+            <div class="benefit item-3" role="listitem"><img src="images/brand-core/98131.svg" width="58" height="58" alt="" aria-hidden="true">Collagen</div></div></div>
+        <div class="qt-picks" role="group" aria-label="View the formula by flavor">
+          <button type="button" data-stick="strawberry" aria-pressed="true">Strawberry</button>
+          <button type="button" data-stick="peach" aria-pressed="false">White Peach</button>
+          <button type="button" data-stick="yuzu" aria-pressed="false">Lemon Yuzu</button>
+        </div>
+      </section>
+      <svg aria-hidden="true" viewBox="0 0 1440 80" preserveAspectRatio="none" class="wave tall qt-edge" style="background: rgb(249, 248, 241);"><path d="M0 37.5C158.4 -12.5 259.2 -12.5 417.6 37.5C576 87.5 691.2 87.5 849.6 37.5C1008 -12.5 1123.2 -12.5 1281.6 37.5C1353.6 59.5 1411.2 63.5 1440 55.5V80H0Z" fill="var(--pale)"></path></svg>
       <section class="explorer section-pad" id="ingredients">
         <h2>Get to know your daily sip.</h2>
         <p class="section-intro">
@@ -625,27 +570,29 @@
         <div class="purchase-grid" data-commerce-product>
           <div class="gallery">
             <div class="gallery-main" tabindex="0" role="region" aria-label="Selected flavor photos">
-              <img
+              <div id="gallery-trio" class="reel" hidden data-reel="trio">
+ <img class="poster" src="motion/trio.webp" alt="Strawberry, White Peach and Lemon Yuzu packets in motion" loading="lazy" />
+ <video muted playsinline preload="none" aria-hidden="true" data-file="motion/trio.mp4"></video>
+ <button class="replay" type="button" aria-label="Replay Strawberry, White Peach and Lemon Yuzu packets in motion" title="Replay animation"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 1.6 7M4 4v6h6"/></svg></button>
+ </div>
+              <div id="tube-display" hidden><button type="button" class="spin" data-spin="strawberry" aria-label="Spin the Strawberry tube">
+ <img loading="lazy" class="still" src="motion/strawberry.webp" width="810" height="999" alt="Strawberry qt matcha tube">
+ <canvas width="420" height="518" aria-hidden="true" hidden></canvas>
+</button></div><img
                 id="product-image"
                 class="contain"
-                src="images/brand-core/7036c-960.webp"
-                alt="Strawberry qt matcha packet"
-                loading="lazy"
-                width="620"
-                height="720"
-                srcset="
-                  images/brand-core/7036c-480.webp 480w,
-                  images/brand-core/7036c-960.webp 960w
-                "
+                src="motion/strawberry-open.webp" alt="Strawberry tube, opened with packets" loading="lazy" width="1080" height="1350"
                 sizes="(max-width: 760px) 92vw, 46vw"
                 decoding="async"
               />
             </div>
             <div class="thumbnails" aria-label="Product gallery">
-              <button
+              <button aria-label="View open tube" data-gallery="open" aria-pressed="true"><img id="open-thumb" src="motion/strawberry-open.webp" alt="" loading="lazy"></button>
+              <button aria-label="View tube" data-gallery="tube" aria-pressed="false"><img id="tube-thumb" src="motion/strawberry.webp" alt="" loading="lazy"></button>
+<button
                 aria-label="View selected flavor packet"
                 data-gallery="packet"
-                aria-pressed="true"
+                aria-pressed="false"
               >
                 <img
                   id="packet-thumbnail"
@@ -707,19 +654,13 @@
             </p>
           </div>
           <div class="buy-box" id="choose-flavor">
-            <h3>qt matcha</h3>
+            <h3 id="purchase-name">Strawberry</h3>
             <p class="lead">
-              Great matcha. Delicious fruit flavor.<br />Infused with iron,
-              vitamin C, and collagen.
+              Matcha with iron, vitamin C and collagen.
             </p>
-            <ul class="check-list">
-              <li>Three refreshing fruit flavors</li>
-              <li>One packet + 8–12 oz of water</li>
-              <li>Single-serve packets that go where you go</li>
-            </ul>
             <fieldset>
               <legend>
-                Select flavor: <span id="selected-flavor">Strawberry</span>
+                Select flavor<span class="sr-only" id="selected-flavor">Strawberry</span>
               </legend>
               <div class="flavor-options">
                 <label
@@ -771,7 +712,7 @@
             </p>
             <button class="btn full" id="add-to-bag" aria-haspopup="dialog" aria-controls="bag-dialog">Add to bag →</button>
             <p class="preview-note">
-              Coming soon. Explore your favorites while we get ready.
+              Join the first batch list. No payment required.
             </p>
             <p class="taster-link">
               Just want to try it? <a href="shop.html#taster">The Taster: one packet of each flavor, $7.99 →</a>
@@ -814,7 +755,7 @@
           </div>
         </div>
       </section>
-      <section class="variety section-pad">
+      <section id="trio" class="variety section-pad">
         <div>
           <p class="eyebrow">YOUR FIRST QT? START HERE.</p>
           <h2>Meet your<br />favorite flavor.</h2>
@@ -822,30 +763,21 @@
             Start with the Variety Pack. Try Strawberry, White Peach, and Lemon
             Yuzu, then make your favorite part of your everyday.
           </p>
-          <a class="btn" href="#choose-flavor" data-select-flavor="variety"
+          <a class="btn" href="#shop" data-select-flavor="variety"
             >Shop the Variety Pack →</a
           >
         </div>
         <div>
-          <img
-            src="images/brand-core/12c63-960.webp"
-            alt="qt Strawberry, White Peach and Lemon Yuzu packets"
-            loading="lazy"
-            width="626"
-            height="500"
-            srcset="
-              images/brand-core/12c63-480.webp 480w,
-              images/brand-core/12c63-960.webp 960w
-            "
-            sizes="(max-width: 760px) 92vw, 46vw"
-            decoding="async"
-          />
-          <p class="eyebrow">STRAWBERRY · WHITE PEACH · LEMON YUZU</p>
+          <div class="reel trio" data-reel="trio">
+ <img class="poster" src="motion/trio.webp" alt="Strawberry, White Peach and Lemon Yuzu packets in motion" loading="lazy" />
+ <video muted playsinline preload="none" aria-hidden="true" data-file="motion/trio.mp4"></video>
+ <button class="replay" type="button" aria-label="Replay Strawberry, White Peach and Lemon Yuzu packets in motion" title="Replay animation"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="2.1" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8.2 8.2 0 1 1 1.6 7M4 4v6h6"/></svg></button>
+ </div><p class="eyebrow">STRAWBERRY · WHITE PEACH · LEMON YUZU</p>
         </div>
       </section>
       <img
-        class="wave tall"
-        src="images/brand-core/wave-pink-ribbon.svg"
+        class="wave"
+        src="images/brand-core/db35c.svg"
         alt=""
         width="1440"
         height="96"
@@ -887,30 +819,23 @@
             Ⅱ Pause
           </button>
         </div>
-        <aside class="crew-band" aria-labelledby="crew-band-title">
+        <aside class="crew-band" id="crew" aria-labelledby="crew-band-title">
+          <div class="crew-print left" aria-hidden="true">
+            <img src="images/lifestyle/qt-lifestyle-13-480.webp" alt="" width="480" height="640" loading="lazy">
+            <svg viewBox="0 0 84 78" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M37 68C-26 11 22 -14 42 28C69 -19 109 18 37 68Z"/></svg>
+          </div>
           <div class="crew-band-copy">
             <p class="eyebrow">THE QT CREATOR CREW</p>
             <h3 id="crew-band-title">Make qt with us.</h3>
-            <p>Love a good matcha moment on camera? We're picking a small crew of creators to try qt from our very first batch. No follower minimum.</p>
+            <p>Love sharing your matcha routine? Join our first crew of creators to try qt before launch. No follower minimum.</p>
             <a class="btn" href="creators.html">Apply in 2 minutes <span aria-hidden="true">→</span></a>
           </div>
-          <div class="crew-band-phone" aria-hidden="true">
-            <span class="cb-island"></span>
-            <span class="cb-title">qt crew</span>
-            <span class="cb-bar"><i></i></span>
-            <span class="cb-packs"><img src="images/creators/packet-strawberry.webp" alt="" width="179" height="480" loading="lazy" /><img src="images/creators/packet-white-peach.webp" alt="" width="179" height="480" loading="lazy" /><img src="images/creators/packet-lemon-yuzu.webp" alt="" width="179" height="480" loading="lazy" /></span>
-            <span class="cb-field"></span><span class="cb-field short"></span>
-            <span class="cb-btn">Let's go →</span>
+          <div class="crew-print right" aria-hidden="true">
+            <img src="images/lifestyle/qt-lifestyle-33-480.webp" alt="" width="480" height="320" loading="lazy">
+            <svg viewBox="0 0 88 76" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"><path d="M13 39Q8 25 7 9M34 46L51 10M51 66L81 50"/></svg>
           </div>
         </aside>
       </section>
-      <img
-        class="wave"
-        src="images/brand-core/db35c.svg"
-        alt=""
-        width="1440"
-        height="64"
-      />
       <section class="closing section-pad">
         <div>
           <h2>Meet your new<br />daily plus-one.</h2>
@@ -973,10 +898,10 @@
         </div>
         <div>
           <h3>Shop</h3>
-          <a href="#choose-flavor" data-select-flavor="strawberry">Strawberry</a
-          ><a href="#choose-flavor" data-select-flavor="peach">White Peach</a
-          ><a href="#choose-flavor" data-select-flavor="yuzu">Lemon Yuzu</a
-          ><a href="#choose-flavor" data-select-flavor="variety"
+          <a href="#shop" data-select-flavor="strawberry">Strawberry</a
+          ><a href="#shop" data-select-flavor="peach">White Peach</a
+          ><a href="#shop" data-select-flavor="yuzu">Lemon Yuzu</a
+          ><a href="#shop" data-select-flavor="variety"
             >Variety Pack</a
           >
         </div>
@@ -985,9 +910,13 @@
           <a href="story.html">Our story</a><a href="why-iron.html">Why iron?</a
           ><a href="#ingredients">Ingredients</a><a href="faq.html">FAQs</a>
         </div>
-        <div>
-          <h3>Connect</h3>
-          <a href="https://www.instagram.com/sipqtmatcha/" rel="noopener" target="_blank">Instagram @sipqtmatcha</a><a href="https://www.tiktok.com/@sipqtmatcha" rel="noopener" target="_blank">TikTok @sipqtmatcha</a><a href="creators.html">Join the creator crew</a><a href="contact.html">Contact us</a><a href="#club">The qt club</a>
+        <div class="connect">
+          <h3>Connect <span class="mobile-only">@sipqtmatcha</span></h3>
+          <a class="network" href="https://www.instagram.com/sipqtmatcha/" rel="noopener" target="_blank">Instagram<span class="network-name">&nbsp;@sipqtmatcha</span><span class="mobile-only" aria-hidden="true">↗</span></a>
+          <a class="network" href="https://www.tiktok.com/@sipqtmatcha" rel="noopener" target="_blank">TikTok<span class="network-name">&nbsp;@sipqtmatcha</span><span class="mobile-only" aria-hidden="true">↗</span></a>
+          <a href="contact.html">Contact us</a>
+          <a href="#club">The qt club</a>
+          <a class="crew-link" href="creators.html">Join the creator crew <span class="mobile-only" aria-hidden="true">→</span></a>
         </div>
       </div>
       <div class="footer-legal">
@@ -998,9 +927,9 @@
           any medical condition, consult your healthcare provider.
         </p>
         <p>
-          <a href="privacy.html">Privacy policy</a> ·
-          <a href="terms.html">Terms of service</a> ·
-          <a href="accessibility.html">Accessibility</a> ·
+          <a href="privacy.html">Privacy policy</a> <span aria-hidden="true">·</span>
+          <a href="terms.html">Terms of service</a> <span aria-hidden="true">·</span>
+          <a href="accessibility.html">Accessibility</a> <span aria-hidden="true">·</span>
           <a href="contact.html">Contact</a>
         </p>
       </div>
@@ -1012,7 +941,7 @@
     </footer>
     <aside class="mobile-shop-bar" aria-label="Quick shop" hidden>
       <div><strong>Your daily qt.</strong><span>Just add water.</span></div>
-      <a class="btn" href="#choose-flavor">Choose your flavor →</a>
+      <a class="btn" href="#shop">Choose your flavor →</a>
     </aside>
     <dialog id="bag-dialog" class="stock-dialog" aria-labelledby="bag-title" aria-describedby="stock-description">
       <button class="close-button" id="bag-close" aria-label="Close notification signup">×</button>
