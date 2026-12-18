@@ -11,7 +11,6 @@
   el.setAttribute('aria-labelledby','intro-title');
   el.hidden=true;
   el.innerHTML=`
-    <canvas class="pour-canvas" aria-hidden="true"></canvas>
     <button type="button" class="skip-pour" data-dismiss>Skip intro ×</button>
     <div class="intro-stage">
       <div class="intro-card" inert>
@@ -33,10 +32,18 @@
     </div>`;
   document.body.appendChild(el);
   const card=el.querySelector('.intro-card');
+  const canvas=document.createElement('canvas');
+  canvas.className='pour-canvas';
+  canvas.setAttribute('aria-hidden','true');
+  function placeCanvas(){
+    canvas.style.top=Math.max(0,window.scrollY)+'px';
+    canvas.style.setProperty('--pour-screen',window.screen.height+'px');
+  }
   let stop,closing=false,opened=false,timer,oldOverflow='';
   function notify(){document.dispatchEvent(new Event('qt:intro'));}
   function finish(){
     if(closing)return;
+    document.body.classList.add('qt-pour-filled');
     card.inert=false;el.classList.add('is-full');
     el.querySelector('.skip-pour').hidden=true;
     el.querySelector('.offer-x').focus({preventScroll:true});
@@ -48,18 +55,28 @@
     el.hidden=false;
     oldOverflow=document.documentElement.style.overflow;
     document.documentElement.style.overflow='hidden';
-    el.showModal(); notify();
+    // Keep the canvas out of the fixed dialog, including on desktop.
+    document.body.appendChild(canvas);
+    el.showModal();
+    placeCanvas();
+    window.addEventListener('scroll',placeCanvas,{passive:true});
+    window.addEventListener('resize',placeCanvas);
+    notify();
     if(reduce.matches||!window.qtPour){finish();return;}
-    try{stop=window.qtPour.start(el.querySelector('canvas'),{onFull:finish,style:(page==='index'?'velvet':'marble')});}
+    try{stop=window.qtPour.start(canvas,{onFull:finish,style:(page==='index'?'velvet':'marble')});}
     catch {finish();}
   }
   function close(){
     if(closing||!opened)return;
     closing=true;stop?.();
     try {if(!forced)localStorage.setItem(key,String(Date.now()));} catch{}
+    window.removeEventListener('scroll',placeCanvas);
+    window.removeEventListener('resize',placeCanvas);
+    document.body.classList.remove('qt-pour-filled');
+    canvas.classList.add('leave');
     el.classList.add('leave');
     setTimeout(()=>{
-      el.close();el.remove();
+      canvas.remove();el.close();el.remove();
       document.documentElement.style.overflow=oldOverflow;
       notify();
     },reduce.matches?0:360);

@@ -1,5 +1,3 @@
-/* Safari can show the page beneath the bottom toolbar beyond 100dvh.
-   Extend only the matcha. Keep the offer in the usable, scrollable viewport. */
 .qt-intro[open]{
   --offer-height:100vh;
   position:fixed;inset:0 0 auto;display:block;width:100%;height:var(--offer-height);
@@ -9,19 +7,30 @@
 @supports(height:100dvh){
   .qt-intro[open]{--offer-height:100dvh}
 }
+/* The browser can clip fixed layers at the toolbar. Paint the matcha
+   with the document, independently of the modal and its backdrop. */
+body > .pour-canvas {
+  position:absolute;left:0;top:0;width:100%;height:100vh;height:100dvh;
+  display:block;pointer-events:none;z-index:10000;transition:opacity .35s;
+}
 @media (pointer:coarse), (max-width:760px){
-  .qt-intro[open]{
-    height:calc(var(--offer-height) + 128px);
-    height:max(100lvh, calc(var(--offer-height) + 128px));
+  body > .pour-canvas {
+    height:calc(100vh + 128px);
+    height:max(100lvh, calc(100dvh + 128px));
+    min-height:var(--pour-screen, 0px);
   }
 }
+body > .pour-canvas.leave {opacity:0}
+/* Keep the page's own paint behind translucent browser controls green
+   even if the browser crops a composited canvas or motion is disabled. */
+body.qt-pour-filled {background:#425f25}
+body.qt-pour-filled > :not(.qt-intro,.pour-canvas) {visibility:hidden}
+body.qt-pour-filled > .pour-canvas {background:#74932f}
 .qt-intro .intro-stage{
   position:relative;display:flex;height:var(--offer-height);width:100%;padding:20px;
   overflow-y:auto;overscroll-behavior:contain;
 }
 .qt-intro::backdrop{background:transparent}
-.qt-intro[open].is-full{background:#74932f}
-.qt-intro .pour-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .qt-intro .skip-pour,.qt-intro .offer-x,.qt-intro .browse{
   font:700 15px var(--font-body);color:inherit;border:0;cursor:pointer;
   min-height:44px;border-radius:40px;background:var(--cream)
@@ -68,6 +77,6 @@
  .qt-intro .intro-form{margin-top:18px}
  .qt-intro .intro-form input,.qt-intro .intro-form .btn{min-height:48px}
 }
-@media(prefers-reduced-motion:reduce){.qt-intro,.qt-intro .intro-card{transition:none!important}}
+@media(prefers-reduced-motion:reduce){body > .pour-canvas,.qt-intro,.qt-intro .intro-card{transition:none!important}}
 .qt-intro::backdrop{backdrop-filter:none}
 .qt-intro :is(.offer-x,.skip-pour):focus-visible{outline-offset:1px}
