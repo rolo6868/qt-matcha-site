@@ -37,11 +37,13 @@
  #packet.qt-design .qt-picks button{font-size:clamp(12px,3.55vw,16px);padding:10px clamp(7px,2.95vw,18px);min-height:44px}
  #packet.sketch .qt-stage{width:min(97vw,555px);aspect-ratio:384/340;margin:26px auto}
  .sketch .qt-single{height:94%;top:4%;transform:translateX(-50%) rotate(1deg)}
- .sketch .benefit{font-size:4.35cqw;flex-direction:column;gap:.29em;min-width:25%}
+ /* Match the icon centers to the mobile SVG's 384 by 340 viewBox.
+    The arrow ends sit 26 units from the centers of the 36-unit badges. */
+ .sketch .benefit{font-size:4.35cqw;flex-direction:column;gap:.29em;width:25%;text-align:center}
  .sketch .benefit :is(svg,img){width:2.16em;height:2.16em}
- .sketch .item-0{right:auto;left:2%;top:6%}
- .sketch .item-1{right:auto;left:2%;top:76%}
- .sketch .item-2{left:auto;right:2%;top:8%}
- .sketch .item-3{left:auto;right:2%;top:76%}
+ .sketch .item-0,.sketch .item-1{right:auto;left:2%}
+ .sketch .item-2,.sketch .item-3{left:auto;right:2%}
+ .sketch .item-0,.sketch .item-2{top:6%}
+ .sketch .item-1,.sketch .item-3{top:76%}
 }
 @media(prefers-reduced-motion:reduce){#packet.qt-design button{transition:none!important}}

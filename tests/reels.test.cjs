@@ -37,7 +37,7 @@ function setup(name, reduced = false) {
   });
   return {
     video, button, image: () => image,
-    view(visible) {observe([{intersectionRatio: visible ? 1 : 0}]);},
+    view(visible) {observe([{intersectionRatio: Number(visible), isIntersecting: visible > 0}]);},
     setOffer(open) {
       offer = open;
       doc.dispatchEvent(new Event(open ? 'qt:intro' : 'qt:intro-dismiss'));
@@ -89,4 +89,19 @@ test('reduced motion prevents automatic video and image playback on dismissal', 
   scene.setOffer(false);
   assert.equal(scene.video.starts.length, 0);
   assert.equal(scene.image(), undefined);
+});
+
+test('the featured trio only rewinds after fully leaving the screen', () => {
+  const scene = setup('trio');
+  scene.view(0.1);
+  assert.equal(scene.video.starts.length, 0);
+  scene.view(0.3);
+  scene.video.currentTime = 2;
+  scene.view(0.2);
+  scene.view(0.4);
+  assert.equal(scene.video.currentTime, 2);
+  assert.equal(scene.video.starts.length, 1);
+  scene.view(0);
+  assert.ok(scene.video.paused);
+  assert.equal(scene.video.currentTime, 0);
 });

@@ -15,6 +15,7 @@
     const vid=root.querySelector('video');
     const button=root.querySelector('.replay');
     const scene=root.closest('.showcase');
+    const packetFeature=root.dataset.reel==='trio' && root.id!=='gallery-trio';
     const name=root.dataset.reel==='lineup' ? 'lid' : 'packet';
     let visible=false, manual=null, active=false, generation=0;
     let useImage=false, image=null;
@@ -92,7 +93,8 @@
       else stop(!useImage && vid.readyState>=2);
     };
     new IntersectionObserver(([entry])=>{
-      visible=entry.intersectionRatio>=.25;
+      // Keep the packet spin continuous when scrolling across the start threshold.
+      visible=entry.intersectionRatio>=.25 || (packetFeature && visible && entry.isIntersecting);
       sync();
     },{threshold:[0,.25]}).observe(root);
     if(root.id==='gallery-trio'){
