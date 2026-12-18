@@ -75,6 +75,7 @@
     document.body.classList.remove('qt-pour-filled');
     canvas.classList.add('leave');
     el.classList.add('leave');
+    document.dispatchEvent(new Event('qt:intro-dismiss'));
     setTimeout(()=>{
       canvas.remove();el.close();el.remove();
       document.documentElement.style.overflow=oldOverflow;

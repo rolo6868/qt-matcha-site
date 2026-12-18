@@ -25,13 +25,14 @@
 .showcase{position:relative;width:119%;margin-left:-7%;isolation:isolate}
 .reel{position:relative;isolation:isolate}
 .lineup{aspect-ratio:1600/1080}
-.reel .poster,.reel video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;max-height:none}
-.reel video{pointer-events:none;opacity:0;mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 6%,#000 96%,transparent);mask-composite:intersect}
-.reel:is(.running,.paused) video{opacity:1}
+.reel .poster,.reel :is(video,.reel-fallback){position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;max-height:none}
+.reel :is(video,.reel-fallback){pointer-events:none;opacity:0;mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent),linear-gradient(transparent,#000 6%,#000 96%,transparent);mask-composite:intersect}
+.reel:is(.running,.paused) :is(video,.reel-fallback){opacity:1}
 .reel:is(.running,.paused) .poster{opacity:0}
 .doodles{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;color:#fff9e7}
 .replay{border-radius:100%;width:44px;height:44px;background:#fffdf390;border:1px solid #263e2426;color:var(--fir);position:absolute;bottom:1%;right:8%;display:grid;place-items:center;padding:0;cursor:pointer}
 .replay:hover{background:var(--cream)}
+.reel:has(.reel-fallback) video{display:none}
 .running .replay svg{display:none}
 .running .replay:before{content:"";width:5px;height:13px;border-inline:3px solid}
 .hero+.wave,.page-hero:has(.lineup)+.wave{background:var(--blush);content:url(../motion/blush.svg);height:4.6vw}
@@ -147,8 +148,8 @@
 .product-card .badge{top:6px;left:6px;scale:.88}
 .flavor-card .starter-badge{top:-24px;right:-14px}
 @media(max-width:760px){.flavor-card .starter-badge{right:-8px;top:-8px}.flavor-card .starter-badge .starter-badge-kicker{display:none}}
-.lineup video{filter:brightness(.977) saturate(1.035)}
-.reel video{mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent)}
+.lineup :is(video,.reel-fallback){filter:brightness(.977) saturate(1.035)}
+.reel :is(video,.reel-fallback){mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 9%,#000 91%,transparent)}
 .lineup .poster{mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent)}
 html{scroll-padding-top:82px}
 main :is(#flavors,#shop,#trio,#products){scroll-margin:0}

@@ -10,147 +10,113 @@
     if (bag) { bag.textContent = 'Join the list'; bag.setAttribute('aria-label','Join the list'); }
   }
 
-  // Hold a crisp still between plays. Load moving assets only in view.
-  document.querySelectorAll('.reel').forEach(root => {
-    const vid = root.querySelector('video');
-    const replay = root.querySelector('button');
-    const lid = root.dataset.reel === 'lineup';
-    if (lid && root.closest('.hero')) {
-      cycleLids(root,vid,replay);
-      return;
-    }
-    const label = replay.getAttribute('aria-label');
-    if(root.id==='gallery-trio'){
-      new MutationObserver(()=>{
-        if(!root.hidden)return;
-        vid.pause();
-        if(vid.readyState)vid.currentTime=0;
-        first=true;resume=false;
-        root.classList.remove('paused');
-        paint(false);
-      }).observe(root,{attributes:true,attributeFilter:['hidden']});
-    }
-    let inView = false, first = true, resume = false;
-    const paint = running => {
-      root.classList.toggle('running',running);
-      replay.setAttribute('aria-label',running?'Pause animation':label);
-      replay.title = running?'Pause animation':'Play animation';
-    };
-    function play(restart) {
-      first = false;
-      if(!vid.getAttribute('src')) vid.src = vid.dataset.file;
-      if(restart && vid.readyState) vid.currentTime = 0;
-      vid.muted = true;
-      vid.play().catch(() => { if(vid.paused) paint(false); });
-    }
-    vid.onplaying = () => {
-      paint(true);
-      if(lid)root.querySelector('picture source')?.remove();
-    };
-    vid.onended = () => paint(false);
-    vid.onerror = () => { paint(false); replay.hidden = true; };
-    // Settle with the lids lifted on the opening play.
-    let stopAtPeak = lid;
-    vid.ontimeupdate = () => {
-      if(stopAtPeak && vid.currentTime >= 1.95) {
-        vid.pause(); stopAtPeak = false; paint(false);
-      }
-    };
-    function sync(){
-      const visible = inView && !document.hidden && !document.querySelector('.qt-intro:not([hidden])');
-      if(!visible && !vid.paused){vid.pause();resume=true;}
-      if(visible && (resume || (first && !conserve && !reduce.matches))){
-        resume=false; play(false);
-      }
-    }
-    new IntersectionObserver(entries => {
-      inView = entries[0].intersectionRatio >= .25; sync();
-    },{threshold:[0,.25]}).observe(root);
-    document.addEventListener('visibilitychange',sync);
-    document.addEventListener('qt:intro',sync);
-    reduce.addEventListener('change',()=>{if(reduce.matches){vid.pause();paint(false);resume=false;}});
-    replay.addEventListener('click',()=>{
-      if(!vid.paused){vid.pause(); root.classList.remove('running');root.classList.add('paused');replay.setAttribute('aria-label','Resume animation'); replay.title='Resume animation';}
-      else {
-        const paused=root.classList.contains('paused');
-        root.classList.remove('paused'); if(!paused) stopAtPeak = lid;
-        play(!paused);
-      }
-    });
-  });
+  // Keep motion tied to visibility, independent of how long the offer was open.
+  document.querySelectorAll('.reel').forEach(root=>{
+    const vid=root.querySelector('video');
+    const button=root.querySelector('.replay');
+    const scene=root.closest('.showcase');
+    const name=root.dataset.reel==='lineup' ? 'lid' : 'packet';
+    let visible=false, manual=null, active=false, generation=0;
+    let useImage=false, image=null;
+    vid.loop=true;
+    vid.muted=true;
+    vid.playsInline=true;
 
-  // Play the original open-and-close render. Idle time belongs to the
-  // animation, so Pause works even when a lid is holding still.
-  function cycleLids(root, vid, button) {
-    let enabled = !reduce.matches && !conserve, visible = false;
-    const scene = root.closest('.showcase');
-    let held = false, timer = 0, remaining = 0, until = 0;
-    const active = () => enabled && visible && !document.hidden && !document.querySelector('dialog[open]');
-    function sync(){
-      scene.classList.toggle('is-playing',active() && !reduce.matches && !conserve);
-      if (!active()) {
-        if (timer) {
-          clearTimeout(timer);
-          timer = 0;
-          remaining = Math.max(0,until-performance.now());
-        }
-        vid.pause();
-        return;
-      }
-      if (timer) return;
-      if (remaining > 0) {
-        until = performance.now()+remaining;
-        timer = setTimeout(()=>{timer=remaining=0;sync();},remaining);
-        return;
-      }
-      if (!vid.hasAttribute('src')) vid.src = vid.dataset.file;
-      if (vid.ended) vid.currentTime = 0;
-      vid.muted = true;
-      vid.play().catch(error=>{if(error.name !== 'AbortError') pause();});
+    function paint(playing, frozen=false){
+      root.classList.toggle('running',playing);
+      root.classList.toggle('paused',frozen);
+      scene?.classList.toggle('is-playing',playing && !reduce.matches && !conserve);
+      const action=playing ? 'Pause' : frozen ? 'Resume' : 'Play';
+      button.title=action+' animation';
+      button.setAttribute('aria-label',action+' '+name+' animation');
     }
-    function pause(){
-      enabled=false;
-      sync();
-      if(root.classList.contains('running'))root.classList.add('paused');
-      root.classList.remove('running');
-      button.title='Play animation';
-      button.setAttribute('aria-label','Play lid animation');
-    }
-    function hold(ms){
-      remaining=ms;
+    function stop(freeze=false){
+      active=false;
+      generation++;
       vid.pause();
-      sync();
-    }
-    vid.onplaying=()=>{
-      if(!active()){sync();return;}
-      root.classList.add('running');
-      root.classList.remove('paused');
-      button.title='Pause animation';
-      button.setAttribute('aria-label','Pause animation');
-    };
-    vid.ontimeupdate=()=>{
-      if(!held && vid.currentTime>=2 && vid.currentTime<2.9){
-        held=true;
-        hold(2700);
+      if(image){
+        image.remove();
+        image=null;
       }
+      if(!freeze && vid.readyState && vid.currentTime)vid.currentTime=0;
+      paint(false,freeze);
+    }
+    function fallback(){
+      if(!active || image)return;
+      useImage=true;
+      const img=new Image();
+      image=img;
+      vid.pause();
+      img.className='reel-fallback';
+      img.alt='';
+      img.onload=()=>{if(image===img)paint(true);};
+      img.onerror=()=>{
+        if(image!==img)return;
+        stop();
+        useImage=false;
+      };
+      vid.after(img);
+      img.src=vid.dataset.file.replace('.mp4','-loop.webp');
+    }
+    function start(){
+      active=true;
+      const token=++generation;
+      if(useImage){fallback();return;}
+      if(!vid.hasAttribute('src'))vid.src=vid.dataset.file;
+      vid.play().catch(()=>{
+        // Ignore a promise from an earlier visit or a deliberate pause.
+        if(generation===token && active)fallback();
+      });
+    }
+    function sync(){
+      const enabled=manual ?? (!reduce.matches && !conserve);
+      const ready=enabled && visible && !root.hidden && !document.hidden &&
+        !document.querySelector('dialog[open]:not(.qt-intro.leave)');
+      if(ready && !active)start();
+      if(!ready && active)stop();
+    }
+
+    vid.onplaying=()=>{
+      if(!active || image){vid.pause();return;}
+      paint(true);
     };
-    vid.onended=()=>{held=false;hold(1100);};
-    vid.onerror=()=>{pause();root.classList.remove('paused');root.querySelector('picture source')?.remove();button.hidden=true;};
+    // Some browsers pause muted playback after it has already started.
+    // Deliberate stops clear active before pause() is called.
+    vid.onpause=()=>{
+      if(active && vid.paused && !image && !document.hidden)fallback();
+    };
+    vid.onerror=fallback;
     button.onclick=()=>{
-      if(enabled)pause();
-      else {enabled=true;remaining=0;sync();}
+      manual=!active;
+      if(manual)start();
+      else stop(!useImage && vid.readyState>=2);
     };
     new IntersectionObserver(([entry])=>{
       visible=entry.intersectionRatio>=.25;
       sync();
     },{threshold:[0,.25]}).observe(root);
-    document.addEventListener('visibilitychange',sync);
-    document.addEventListener('qt:intro',sync);
-    for(const el of document.querySelectorAll('dialog')){
-      new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['open']});
+    if(root.id==='gallery-trio'){
+      new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['hidden']});
     }
-    reduce.addEventListener('change',()=>{if(reduce.matches)pause();});
-  }
+    for(const dialog of document.querySelectorAll('dialog')){
+      new MutationObserver(sync).observe(dialog,{attributes:true,attributeFilter:['open']});
+    }
+    document.addEventListener('visibilitychange',sync);
+    window.addEventListener('pageshow',sync);
+    document.addEventListener('qt:intro',sync);
+    document.addEventListener('qt:intro-dismiss',()=>{
+      // Restart on the dismissing tap itself, before the dialog fade completes.
+      if(active)stop();
+      if(manual===false)return;
+      if(vid.readyState)vid.currentTime=0;
+      if(!vid.error)useImage=false;
+      sync();
+    });
+    reduce.addEventListener('change',()=>{
+      if(manual!==false)manual=null;
+      sync();
+    });
+  });
 
   // Use 36 views in the grid. Fetch the interleaved views only for photo two.
   // If they load slowly, keep turning with the base sheet.
