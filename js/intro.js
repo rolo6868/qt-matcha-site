@@ -13,20 +13,22 @@
   el.innerHTML=`
     <canvas class="pour-canvas" aria-hidden="true"></canvas>
     <button type="button" class="skip-pour" data-dismiss>Skip intro ×</button>
-    <div class="intro-card" inert>
-      <button type="button" aria-label="Close offer" class="offer-x" data-dismiss>×</button>
-      <div class="offer-pic"><img alt="Iced matcha with a Strawberry qt packet" src="images/lifestyle/qt-lifestyle-30-960.webp" loading="lazy"><div class="saving" aria-hidden="true">15%<br>off</div></div>
-      <div class="offer-copy">
-        <p class="eyebrow">FIRST BATCH · EARLY ACCESS</p>
-        <h2 id="intro-title">First sip, <br>15% off.</h2>
-        <p>Get 15% off your first order and an email when our first batch drops.</p>
-        <form class="news-form intro-form" data-tags="waitlist,first-batch,intro" data-success="You're in, qt. Watch your inbox for the first pour.">
-          <label for="intro-email" class="sr-only">Email address</label>
-          <input id="intro-email" name="email" type="email" placeholder="Your email address" autocomplete="email" required>
-          <button class="btn" type="submit">Join the list →</button>
-        </form>
-        <p class="intro-fine">By signing up, you agree to receive qt matcha emails. Unsubscribe anytime.</p>
-        <button type="button" class="browse" data-dismiss>Just browsing</button>
+    <div class="intro-stage">
+      <div class="intro-card" inert>
+        <button type="button" aria-label="Close offer" class="offer-x" data-dismiss>×</button>
+        <div class="offer-pic"><img alt="Iced matcha with a Strawberry qt packet" src="images/lifestyle/qt-lifestyle-30-960.webp" loading="lazy"><div class="saving" aria-hidden="true">15%<br>off</div></div>
+        <div class="offer-copy">
+          <p class="eyebrow">FIRST BATCH · EARLY ACCESS</p>
+          <h2 id="intro-title">First sip, <br>15% off.</h2>
+          <p>Get 15% off your first order and an email when our first batch drops.</p>
+          <form class="news-form intro-form" data-tags="waitlist,first-batch,intro" data-success="You're in, qt. Watch your inbox for the first pour.">
+            <label for="intro-email" class="sr-only">Email address</label>
+            <input id="intro-email" name="email" type="email" placeholder="Your email address" autocomplete="email" required>
+            <button class="btn" type="submit">Join the list →</button>
+          </form>
+          <p class="intro-fine">By signing up, you agree to receive qt matcha emails. Unsubscribe anytime.</p>
+          <button type="button" class="browse" data-dismiss>Just browsing</button>
+        </div>
       </div>
     </div>`;
   document.body.appendChild(el);
@@ -62,7 +64,7 @@
       notify();
     },reduce.matches?0:360);
   }
-  el.addEventListener('click',e=>{if(e.target.closest('[data-dismiss]')||e.target===el)close();});
+  el.addEventListener('click',e=>{if(e.target.closest('[data-dismiss]')||e.target===el||e.target.matches('.intro-stage'))close();});
   el.addEventListener('cancel',e=>{e.preventDefault();close();});
   el.querySelector('.intro-form').addEventListener('qt:subscribed',()=>{
     try { if(!forced) localStorage.setItem(key,'subscribed'); } catch {}

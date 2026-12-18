@@ -1,11 +1,27 @@
+/* Safari can show the page beneath the bottom toolbar beyond 100dvh.
+   Extend only the matcha. Keep the offer in the usable, scrollable viewport. */
 .qt-intro[open]{
-  position:fixed;inset:0;display:flex;width:100%;height:100dvh;max-width:none;max-height:none;
-  border:0;margin:0;padding:20px;background:transparent;color:var(--fir);
-  overflow-y:auto;overscroll-behavior:contain;isolation:isolate;transition:opacity .35s;
+  --offer-height:100vh;
+  position:fixed;inset:0 0 auto;display:block;width:100%;height:var(--offer-height);
+  max-width:none;max-height:none;border:0;border-radius:0;margin:0;padding:0;
+  background:transparent;color:var(--fir);overflow:hidden;isolation:isolate;transition:opacity .35s;
+}
+@supports(height:100dvh){
+  .qt-intro[open]{--offer-height:100dvh}
+}
+@media (pointer:coarse), (max-width:760px){
+  .qt-intro[open]{
+    height:calc(var(--offer-height) + 128px);
+    height:max(100lvh, calc(var(--offer-height) + 128px));
+  }
+}
+.qt-intro .intro-stage{
+  position:relative;display:flex;height:var(--offer-height);width:100%;padding:20px;
+  overflow-y:auto;overscroll-behavior:contain;
 }
 .qt-intro::backdrop{background:transparent}
-.qt-intro[open].is-full::backdrop{background:#74932f}
-.qt-intro .pour-canvas{position:fixed;inset:0;width:100%;height:100dvh;pointer-events:none}
+.qt-intro[open].is-full{background:#74932f}
+.qt-intro .pour-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .qt-intro .skip-pour,.qt-intro .offer-x,.qt-intro .browse{
   font:700 15px var(--font-body);color:inherit;border:0;cursor:pointer;
   min-height:44px;border-radius:40px;background:var(--cream)
@@ -20,7 +36,6 @@
 .qt-intro:not(.is-full) .intro-card{visibility:hidden}
 .qt-intro.is-full .intro-card{opacity:1;transform:none}
 .qt-intro[open].leave{opacity:0}
-.qt-intro[open].leave::backdrop{background:none}
 .qt-intro.leave .intro-card{opacity:0;transform:translateY(16px)}
 .qt-intro .offer-x{position:absolute;right:10px;top:10px;font:400 31px/1 var(--font-body);width:44px;z-index:2}
 .qt-intro .offer-pic{position:relative;min-height:100%;background:var(--pink)}
@@ -40,7 +55,7 @@
 .qt-intro .intro-form .btn:hover,.qt-intro .offer-x:hover{background:var(--lime);color:var(--fir)}
 .qt-intro .browse{margin-top:4px;font-size:14px;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:680px){
- .qt-intro[open]{padding:14px}
+ .qt-intro .intro-stage{padding:14px}
  .qt-intro .intro-card{display:block;max-width:420px;border-radius:23px}
  .qt-intro .offer-pic{height:clamp(106px,24svh,190px);min-height:0}
  .qt-intro .offer-pic img{object-position:50% 59%}

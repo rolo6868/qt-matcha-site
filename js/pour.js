@@ -57,7 +57,9 @@
     });
     const foam=c.createPattern(micro,'repeat');
     function measure(){
-      W=canvas.clientWidth; H=canvas.clientHeight;
+      const w=canvas.clientWidth, h=canvas.clientHeight;
+      if(!w || !h || (W===w && H===h))return;
+      W=w; H=h;
       S=min(W,H);D=hypot(W,H);
       const ratio=min(1.65,devicePixelRatio,1800/max(W,H));
       canvas.width=Math.round(W*ratio);canvas.height=Math.round(H*ratio);
@@ -65,6 +67,9 @@
       if(finished) {
         if(poolImage) cachePool();
         else draw(1);
+      } else if(last>=0) {
+        // Resizing clears the bitmap. Repaint before the next animation tick.
+        draw(last);
       }
     }
     measure();
@@ -278,10 +283,13 @@
     }
     document.addEventListener('visibilitychange',syncDrift);
     motion.addEventListener('change',syncDrift);
-    window.addEventListener('resize',measure);
+    const observer=window.ResizeObserver && new ResizeObserver(measure);
+    if(observer) observer.observe(canvas);
+    else window.addEventListener('resize',measure);
     id=requestAnimationFrame(frame);
     return ()=>{
       cancelAnimationFrame(id);
+      observer?.disconnect();
       window.removeEventListener('resize',measure);
       document.removeEventListener('visibilitychange',syncDrift);
       motion.removeEventListener('change',syncDrift);
